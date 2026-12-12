@@ -31,7 +31,7 @@ public class CheckoutService {
         SortedMap<String, Integer> quantities = new TreeMap<>();
         for (var item : items) {
             if (quantities.merge(item.sku(), item.quantity(), Integer::sum) > 10) {
-                throw new OrderFailure(Kind.INVALID, "O limite é de 10 unidades por produto.");
+                throw new OrderFailure(Kind.INVALID, "Orders are limited to 10 units per product.");
             }
         }
 
@@ -40,7 +40,7 @@ public class CheckoutService {
         if (!orders.create(id, key, fingerprint)) {
             var existing = orders.findByKey(key);
             if (!existing.fingerprint().equals(fingerprint)) {
-                throw new OrderFailure(Kind.CONFLICT, "Esta tentativa já foi usada para outro carrinho.");
+                throw new OrderFailure(Kind.CONFLICT, "This checkout key has already been used for a different cart.");
             }
             return new Checkout(receipt(existing.id()), true);
         }
@@ -51,16 +51,16 @@ public class CheckoutService {
 
     private void reserve(UUID orderId, String sku, int quantity) {
         var product = orders.lockInventory(sku)
-            .orElseThrow(() -> new OrderFailure(Kind.MISSING, "Produto não encontrado."));
+            .orElseThrow(() -> new OrderFailure(Kind.MISSING, "Product not found."));
         if (product.stock() < quantity) {
-            throw new OrderFailure(Kind.CONFLICT, "Estoque insuficiente para " + product.name() + ".");
+            throw new OrderFailure(Kind.CONFLICT, "Insufficient stock for " + product.name() + ".");
         }
         orders.reserve(orderId, sku, product, quantity);
     }
 
     public Receipt receipt(UUID id) {
         var created = orders.findCreatedAt(id)
-            .orElseThrow(() -> new OrderFailure(Kind.MISSING, "Pedido não encontrado."));
+            .orElseThrow(() -> new OrderFailure(Kind.MISSING, "Order not found."));
         var lines = orders.findLines(id);
         long total = lines.stream().mapToLong(line -> (long) line.priceCents() * line.quantity()).sum();
         return new Receipt(id, created, List.copyOf(lines), total);

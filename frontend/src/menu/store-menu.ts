@@ -8,7 +8,7 @@ import { ShopApi, type SearchFilters } from '../integration/shop-api';
 import type { Receipt } from '../order/receipt';
 import { type CheckoutAttempt, read, restoreAttempt, restoreLastOrder, write } from './browser-state';
 
-const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'BRL', currencyDisplay: 'narrowSymbol' });
 
 @Component({
   selector: 'rota-store',
@@ -76,7 +76,7 @@ export class StoreMenu {
 
   add(product: Product) {
     this.change(product.sku, 1);
-    this.notice.set(`${product.name} · ${this.quantity(product.sku)} no carrinho`);
+    this.notice.set(`${product.name} · ${this.quantity(product.sku)} in your cart`);
   }
 
   change(sku: string, delta: number) {
@@ -112,7 +112,7 @@ export class StoreMenu {
     try {
       this.receipt.set(await firstValueFrom(this.api.receipt(id)));
     } catch {
-      this.cartError.set('Não foi possível consultar o pedido.');
+      this.cartError.set('Could not find your order.');
     } finally {
       this.placing.set(false);
     }
@@ -140,7 +140,7 @@ export class StoreMenu {
       this.search();
     } catch (error) {
       const detail = error instanceof HttpErrorResponse && error.status < 500 ? error.error?.detail : null;
-      this.cartError.set(typeof detail === 'string' ? detail : 'Não foi possível concluir o pedido. Tente de novo.');
+      this.cartError.set(typeof detail === 'string' ? detail : 'Could not place the order. Please try again.');
       if (error instanceof HttpErrorResponse && error.status === 409) this.search();
     } finally {
       this.placing.set(false);

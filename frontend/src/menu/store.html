@@ -1,25 +1,25 @@
-<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<a class="skip-link" href="#conteudo">Skip to content</a>
 <header class="site-nav">
   <div class="wrap nav-row">
     <a class="brand" href="#conteudo"><span class="brand-mark" aria-hidden="true"></span>Rota Clara</a>
-    <nav aria-label="Loja">
-      <a href="#catalogo">Catálogo</a>
-      @if (lastOrder()) { <button class="nav-link" type="button" (click)="openReceipt()">Último pedido</button> }
+    <nav aria-label="Store">
+      <a href="#catalogo">Catalog</a>
+      @if (lastOrder()) { <button class="nav-link" type="button" (click)="openReceipt()">Last order</button> }
     </nav>
     <button class="button button--outline cart-trigger" type="button" (click)="openCart()">
-      Carrinho <span class="cart-count">{{ count() }}</span>
+      Cart <span class="cart-count">{{ count() }}</span>
     </button>
   </div>
 </header>
 
 <main id="conteudo" tabindex="-1">
   <section class="hero hero--photo" data-enter aria-labelledby="hero-title">
-    <img class="hero-image" data-enter-media src="/media/camp.webp" alt="Barracas montadas em um acampamento" fetchpriority="high" width="867" height="1300">
+    <img class="hero-image" data-enter-media src="/media/camp.webp" alt="Tents pitched at a campsite" fetchpriority="high" width="867" height="1300">
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <h1 id="hero-title">Equipamentos para camping</h1>
-        <p>Barraca, mochila, lanterna e garrafa para organizar a próxima noite ao ar livre.</p>
-        <a class="button button--primary" href="#catalogo">Ver equipamentos <span aria-hidden="true">↗</span></a>
+        <h1 id="hero-title">Camping gear</h1>
+        <p>Tents, backpacks, lanterns, and bottles for your next night outdoors.</p>
+        <a class="button button--primary" href="#catalogo">Shop gear <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
@@ -27,45 +27,45 @@
   <section class="section catalog" id="catalogo" aria-labelledby="catalog-title">
     <div class="wrap">
       <div class="catalog-heading">
-        <h2 id="catalog-title">Catálogo</h2>
+        <h2 id="catalog-title">Catalog</h2>
         <span class="result-count" aria-live="polite">
-          @if (loading()) { Carregando catálogo… }
-          @else { {{ products().length }} {{ products().length === 1 ? 'produto' : 'produtos' }} }
+          @if (loading()) { Loading catalog… }
+          @else { {{ products().length }} {{ products().length === 1 ? 'product' : 'products' }} }
         </span>
       </div>
       <form class="filters" (submit)="$event.preventDefault(); search()">
         <div class="search-area">
-          <label for="search">Buscar produto</label>
+          <label for="search">Search products</label>
           <div class="search-control">
             <input id="search" type="search" maxlength="100" [value]="query()" (input)="query.set($any($event.target).value)">
-            <button class="button button--primary" type="submit">Buscar</button>
+            <button class="button button--primary" type="submit">Search</button>
           </div>
         </div>
         <div>
-          <label for="category">Categoria</label>
+          <label for="category">Category</label>
           <select id="category" [value]="category()" (change)="chooseCategory($any($event.target).value)">
-            <option value="">Todas</option>
+            <option value="">All categories</option>
             @for (option of categories(); track option) { <option [value]="option">{{ option }}</option> }
           </select>
         </div>
         <div>
-          <label for="sort">Ordenar por</label>
+          <label for="sort">Sort by</label>
           <select id="sort" [value]="sort()" (change)="sort.set($any($event.target).value); search()">
-            <option value="featured">Destaques</option>
-            <option value="price-asc">Menor preço</option>
-            <option value="price-desc">Maior preço</option>
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
           </select>
         </div>
       </form>
       @if (catalogError()) {
         <div class="empty-state" role="alert">
-          <p>Não foi possível carregar o catálogo.</p>
-          <button class="button button--outline" type="button" (click)="search()">Tentar de novo</button>
+          <p>Could not load the catalog.</p>
+          <button class="button button--outline" type="button" (click)="search()">Try again</button>
         </div>
       } @else if (!products().length && !loading()) {
         <div class="empty-state">
-          <p>Nenhum produto com esses filtros.</p>
-          <button class="button button--outline" type="button" (click)="query.set(''); chooseCategory('')">Limpar filtros</button>
+          <p>No products match these filters.</p>
+          <button class="button button--outline" type="button" (click)="query.set(''); chooseCategory('')">Clear filters</button>
         </div>
       } @else {
         <div class="product-grid" [attr.aria-busy]="loading()">
@@ -80,13 +80,13 @@
                 <p class="product-description">{{ product.description }}</p>
                 <div class="price-row">
                   <span class="price">{{ format(product.priceCents) }}</span>
-                  <span class="stock">{{ product.stock ? product.stock + ' em estoque' : 'Esgotado' }}</span>
+                  <span class="stock">{{ product.stock ? product.stock + ' in stock' : 'Out of stock' }}</span>
                 </div>
                 <button class="button button--outline add-button" type="button"
-                        [attr.aria-label]="'Adicionar ' + product.name + ' ao carrinho'"
+                        [attr.aria-label]="'Add ' + product.name + ' to cart'"
                         [disabled]="quantity(product.sku) >= product.stock || quantity(product.sku) >= 10"
                         (click)="add(product)">
-                  Adicionar <span aria-hidden="true">+</span>
+                  Add to cart <span aria-hidden="true">+</span>
                 </button>
               </div>
             </article>
@@ -98,8 +98,8 @@
 
   <section class="section statement" data-moment="word-highlight" aria-labelledby="guide-title">
     <div class="wrap statement-inner">
-      <h2 id="guide-title">Lista para o acampamento</h2>
-      <p class="wh-text mo-wh__text">Para uma noite fora, confira <strong>abrigo</strong>, iluminação e água antes de fechar a mochila.</p>
+      <h2 id="guide-title">Camping checklist</h2>
+      <p class="wh-text mo-wh__text">For a night outdoors, check your <strong>shelter</strong>, lighting, and water before you pack.</p>
     </div>
   </section>
 </main>
@@ -107,8 +107,8 @@
 <footer class="site-footer">
   <div class="wrap footer-row">
     <a class="brand" href="#conteudo">Rota Clara</a>
-    <span>Projeto de portfólio. Pedidos simulados, sem cobrança.</span>
-    <a href="/credits.html">Fotografias via Unsplash e Pexels</a>
+    <span>Portfolio demo. Orders are simulated and no payment is collected.</span>
+    <a href="/credits.html">Photos from Unsplash and Pexels</a>
   </div>
 </footer>
 
@@ -116,19 +116,19 @@
 
 <dialog #drawer class="cart-drawer" aria-labelledby="cart-title" (cancel)="keepOpenWhilePlacing($event)">
   <header class="drawer-head">
-    <h2 id="cart-title">{{ receipt() ? 'Pedido confirmado' : 'Seu carrinho' }}</h2>
-    <button class="button button--outline" type="button" [disabled]="placing()" (click)="closeCart()" autofocus>Fechar</button>
+    <h2 id="cart-title">{{ receipt() ? 'Order confirmed' : 'Your cart' }}</h2>
+    <button class="button button--outline" type="button" [disabled]="placing()" (click)="closeCart()" autofocus>Close</button>
   </header>
   @if (receipt(); as order) {
     <div class="drawer-body">
-      <p class="receipt-label">Número do pedido <code>{{ order.id }}</code></p>
+      <p class="receipt-label">Order number <code>{{ order.id }}</code></p>
       <ul class="cart-list">
         @for (item of order.items; track item.sku) {
           <li><span>{{ item.quantity }} × {{ item.name }}</span><strong>{{ format(item.priceCents * item.quantity) }}</strong></li>
         }
       </ul>
-      <div class="drawer-total"><span>Total do pedido</span><strong>{{ format(order.totalCents) }}</strong></div>
-      <p class="stock">Pedido de demonstração. Nenhuma cobrança foi feita.</p>
+      <div class="drawer-total"><span>Order total</span><strong>{{ format(order.totalCents) }}</strong></div>
+      <p class="stock">This is a demo order. You have not been charged.</p>
     </div>
   } @else {
     <div class="drawer-body">
@@ -137,25 +137,25 @@
           @for (item of cartRows(); track item.sku) {
             <li class="cart-line">
               <div><strong>{{ item.product?.name ?? item.sku }}</strong>
-                @if (item.product; as product) { <p>{{ format(product.priceCents) }} por unidade</p> }
+                @if (item.product; as product) { <p>{{ format(product.priceCents) }} each</p> }
               </div>
               <div class="quantity">
-                <button type="button" [disabled]="placing()" [attr.aria-label]="'Diminuir quantidade de ' + (item.product?.name ?? item.sku)" (click)="change(item.sku, -1)">−</button>
+                <button type="button" [disabled]="placing()" [attr.aria-label]="'Decrease quantity for ' + (item.product?.name ?? item.sku)" (click)="change(item.sku, -1)">−</button>
                 <span>{{ item.quantity }}</span>
                 <button type="button" [disabled]="placing() || item.quantity >= (item.product?.stock ?? 0) || item.quantity >= 10"
-                        [attr.aria-label]="'Aumentar quantidade de ' + (item.product?.name ?? item.sku)" (click)="change(item.sku, 1)">+</button>
+                        [attr.aria-label]="'Increase quantity for ' + (item.product?.name ?? item.sku)" (click)="change(item.sku, 1)">+</button>
               </div>
             </li>
           }
         </ul>
-        <div class="drawer-total"><span>Total estimado</span><strong>{{ format(cartTotal()) }}</strong></div>
+        <div class="drawer-total"><span>Estimated total</span><strong>{{ format(cartTotal()) }}</strong></div>
         <button class="button button--primary checkout-button" type="button" [disabled]="placing()" (click)="checkout()">
-          {{ placing() ? 'Processando pedido…' : 'Simular pedido' }}
+          {{ placing() ? 'Placing order…' : 'Place demo order' }}
         </button>
       } @else if (placing()) {
-        <p role="status">Consultando pedido…</p>
+        <p role="status">Finding your order…</p>
       } @else {
-        <p>Seu carrinho está vazio.</p>
+        <p>Your cart is empty.</p>
       }
       @if (cartError()) { <p class="error" role="alert">{{ cartError() }}</p> }
     </div>

@@ -1,6 +1,6 @@
 # Rota Clara
 
-A Portuguese-language outdoor storefront built with Angular, Java and PostgreSQL. The demo follows a shopper from the searchable catalog to a simulated checkout and a saved receipt.
+An English-language outdoor storefront built with Angular, Java and PostgreSQL. The demo follows a shopper from the searchable catalog to a simulated checkout and a saved receipt.
 
 ![Rota Clara storefront](docs/storefront.webp)
 
@@ -26,7 +26,7 @@ With Docker and the Compose plugin running:
 docker compose up --build
 ```
 
-Open [the storefront](http://127.0.0.1:4180). Browse by category, add a product, choose **Simular pedido**, and reopen the receipt through **Último pedido**. No account, personal information or payment is required. The catalog is seeded by Flyway and PostgreSQL keeps orders and inventory across ordinary container restarts.
+Open [the storefront](http://127.0.0.1:4180). Browse by category, add a product, choose **Place demo order**, and reopen the receipt through **Last order**. No account, personal information or payment is required. The catalog is seeded by Flyway and PostgreSQL keeps orders and inventory across ordinary container restarts.
 
 ## Architecture
 
@@ -40,7 +40,7 @@ Open [the storefront](http://127.0.0.1:4180). Browse by category, add a product,
 
 | Method | Route | Behavior |
 | --- | --- | --- |
-| GET | `/api/products?q=lanterna&category=Camping&sort=price-asc` | Search, category filtering and sorting |
+| GET | `/api/products?q=lantern&category=Camping&sort=price-asc` | Search, category filtering and sorting |
 | GET | `/api/categories` | Return available categories |
 | POST | `/api/orders` | Create a simulated order with a UUID `Idempotency-Key` header and an `items` array of SKU and quantity pairs |
 | GET | `/api/orders/{id}` | Return a saved order by its UUID |

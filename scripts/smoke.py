@@ -64,11 +64,13 @@ def wait_for_store():
 
 def main():
     wait_for_store()
-    assert b"rota-store" in assert_status(request("/"), 200)
+    home = assert_status(request("/"), 200)
+    assert b"rota-store" in home and b'lang="en"' in home
     catalog = products(sort="price-asc")
     assert [item["sku"] for item in catalog] == ["bottle", "lantern", "backpack", "tent"], catalog
-    assert [item["sku"] for item in products(q="LANTERNA", category="Camping")] == ["lantern"]
-    assert products(q="xyz-inexistente") == []
+    assert [item["name"] for item in catalog] == ["Reusable water bottle", "Camping lantern", "Hiking backpack", "Camping tent"]
+    assert [item["sku"] for item in products(q="LANTERN", category="Camping")] == ["lantern"]
+    assert products(q="nonexistent-product") == []
     assert_status(request("/api/products?sort=unsupported"), 400)
     for item in catalog:
         data = assert_status(request(item["image"]), 200)

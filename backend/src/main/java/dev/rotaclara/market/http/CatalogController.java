@@ -29,10 +29,10 @@ public class CatalogController {
             case "price-asc" -> Sort.PRICE_ASC;
             case "price-desc" -> Sort.PRICE_DESC;
             case "featured" -> Sort.FEATURED;
-            default -> throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Ordenação inválida.");
+            default -> throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid sort order.");
         };
         if (q.length() > 100 || category.length() > 40) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Os filtros excedem o tamanho permitido.");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Search or category filter is too long.");
         }
         return catalog.search(q, category, ordering);
     }
