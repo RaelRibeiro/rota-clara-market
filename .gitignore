@@ -1,0 +1,7 @@
+.taste-skill/
+**/node_modules/
+**/dist/
+**/target/
+**/.angular/
+__pycache__/
+.env
