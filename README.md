@@ -62,3 +62,5 @@ docker compose -p rota-clara-test down --volumes
 ```
 
 See [photo credits](frontend/public/credits.html) for the image sources.
+
+The storefront uses motion and word highlighting adapted from the design-taste-frontend kit.
