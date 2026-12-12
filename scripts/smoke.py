@@ -11,7 +11,8 @@ BASE = os.environ.get("MARKET_URL", "http://127.0.0.1:4180").rstrip("/")
 
 
 def request(path, body=None, key=None):
-    headers = {"Accept": "application/json"}
+    accept = "application/json" if path.startswith("/api/") else "*/*"
+    headers = {"Accept": accept}
     if body is not None:
         headers.update({"Content-Type": "application/json", "Idempotency-Key": str(key)})
     payload = json.dumps(body).encode() if body is not None else None
