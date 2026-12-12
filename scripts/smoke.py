@@ -1,5 +1,3 @@
-"""Exercise the storefront and REST API against a freshly seeded Compose database."""
-
 import json
 import os
 import time

@@ -6,6 +6,20 @@ A Portuguese-language outdoor storefront built with Angular, Java and PostgreSQL
 
 ## Try it locally
 
+For a native setup, use Java 21, Maven, PostgreSQL and Node.js 22. In PostgreSQL, create the `market` role with the password `market-local-demo` and a database named `market` owned by that role. Run the API and storefront in separate terminals:
+
+```bash
+mvn -B -f backend/pom.xml spring-boot:run
+```
+
+```bash
+cd frontend
+npm ci
+npm start -- --port 4180
+```
+
+### Optional container setup
+
 With Docker and the Compose plugin running:
 
 ```bash
