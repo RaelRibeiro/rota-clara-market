@@ -46,21 +46,23 @@ def assert_status(result, expected):
     return body
 
 
-def wait_for_api():
+def wait_for_store():
     deadline = time.monotonic() + 90
     while time.monotonic() < deadline:
         try:
             status, body = request("/api/categories")
             if status == 200 and isinstance(body, list):
-                return
+                status, document = request("/")
+                if status == 200 and b"rota-store" in document:
+                    return
         except (URLError, TimeoutError):
             pass
         time.sleep(1)
-    raise AssertionError("The catalog did not start")
+    raise AssertionError("The storefront and catalog did not both start")
 
 
 def main():
-    wait_for_api()
+    wait_for_store()
     assert b"rota-store" in assert_status(request("/"), 200)
     catalog = products(sort="price-asc")
     assert [item["sku"] for item in catalog] == ["bottle", "lantern", "backpack", "tent"], catalog
