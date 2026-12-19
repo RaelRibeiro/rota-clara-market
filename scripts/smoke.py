@@ -71,6 +71,8 @@ def main():
     assert [item["name"] for item in catalog] == ["Reusable water bottle", "Camping lantern", "Hiking backpack", "Camping tent"]
     assert [item["sku"] for item in products(q="LANTERN", category="Camping")] == ["lantern"]
     assert products(q="nonexistent-product") == []
+    assert products(q="%") == []
+    assert products(q="_") == []
     assert_status(request("/api/products?sort=unsupported"), 400)
     for item in catalog:
         data = assert_status(request(item["image"]), 200)
@@ -90,6 +92,11 @@ def main():
     assert assert_status(request("/api/orders/" + receipt["id"]), 200) == receipt
     assert inventory() == {**original, "bottle": original["bottle"] - 1, "lantern": original["lantern"] - 2}
     print("Validation, integer-cent totals, idempotency and receipt lookup passed")
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        retries = list(pool.map(lambda _: order(("bottle", 1), ("lantern", 2), key=key), range(32)))
+    assert all(status == 200 and value == receipt for status, value in retries)
+    assert inventory()["bottle"] == original["bottle"] - 1
 
     before = inventory()
     rollback_key = uuid4()

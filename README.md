@@ -4,6 +4,18 @@ An English-language outdoor storefront built with Angular, Java and PostgreSQL. 
 
 ![Rota Clara storefront](docs/storefront.webp)
 
+## Search and checkout verification
+
+```mermaid
+flowchart LR
+ A[Angular] --> B[Spring Boot] --> C[PostgreSQL trigram search]
+ B --> D[Idempotent checkout] --> E[Inventory and receipt]
+```
+
+The Flyway migration requires pg_trgm. Search escapes wildcards so a literal percent or underscore keeps its original meaning. The [query comparison](benchmarks/catalog.json) used a temporary 50,000-row PostgreSQL catalog and the same 100 expected matches. After ten warm-ups, p95 across 100 queries fell from 38.93 to 0.60 ms with a GIN trigram index. Index maintenance adds storage and write costs. Run `python benchmarks/catalog.py` with psycopg 3 and BENCH_DB pointing at a disposable PostgreSQL database.
+
+The [HTTP run](benchmarks/local.json) separately measured 240 requests to the four-item demo catalog. The checkout smoke test checks 32 concurrent retries with one key, the original receipt, overselling protection and rollback. Run `python scripts/smoke.py` on a fresh demo database.
+
 ## Try it locally
 
 For a native setup, use Java 21, Maven, PostgreSQL and Node.js 22. In PostgreSQL, create the `market` role with the password `market-local-demo` and a database named `market` owned by that role. Run the API and storefront in separate terminals:
